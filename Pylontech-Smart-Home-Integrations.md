@@ -4,6 +4,8 @@
 
 Don't run Home Assistant? The same JSON endpoint and MQTT topics that power its integration work identically in Jeedom, Node-RED, Domoticz, openHAB, and anything else that can make an HTTP request.
 
+*Pylon-Monitor itself is plug & play — live in under 2 minutes, no soldering, no firmware to flash — regardless of which platform you connect it to afterwards.*
+
 ## One JSON endpoint, every platform
 
 Home Assistant gets most of the attention — understandably, it's the most common home-automation platform out there, and **[we've written a whole guide to it](Pylontech-Home-Assistant-MQTT-Guide)**. But the actual mechanism underneath is deliberately simple: one HTTP endpoint, `GET /api.json`, no authentication, plain JSON in return. Anything that can make an HTTP request and parse JSON can pull Pylontech battery data from it. That's Jeedom, Node-RED, Domoticz, openHAB, Grafana, a Python script, a cron job with `curl` — all reading the exact same data, none of them needing a vendor SDK or an API key.

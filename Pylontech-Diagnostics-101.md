@@ -4,6 +4,8 @@
 
 The battery already reports these numbers every time it's asked. Here's what they actually mean, what counts as normal, and which ones deserve a real alarm instead of a shrug.
 
+*Pylon-Monitor itself is plug & play — connect it to the Console port, join its WiFi setup portal, and it's live in under 2 minutes; no soldering, no firmware to flash. This guide is about interpreting the numbers it reports.*
+
 ## The numbers your battery has been telling you all along
 
 A Pylontech battery's BMS tracks far more about itself than most owners ever see. Every time PYLON Console connects, or every time a monitoring device polls the Console port, the same handful of numbers come back: state of charge, state of health, per-cell voltages, cycle count, temperatures. What's missing for most people isn't the data — it's knowing which of these numbers are worth a second look, and which are just background noise.

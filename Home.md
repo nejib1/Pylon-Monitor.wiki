@@ -4,7 +4,7 @@
 
 # Pylon-Monitor Wiki
 
-Welcome. This wiki hosts the in-depth **Pylontech monitoring and diagnostics guides** written by the team behind [Pylon-Monitor](https://pylon-monitor.com) — a small, standalone device for remote monitoring and diagnostics of Pylontech battery storage, with a JSON API, native Home Assistant / MQTT integration, and a built-in web dashboard.
+Welcome. This wiki hosts the in-depth **Pylontech monitoring and diagnostics guides** written by the team behind [Pylon-Monitor](https://pylon-monitor.com) — a small, standalone, **plug & play** device for remote monitoring and diagnostics of Pylontech battery storage: connect it to the battery's Console port, join its WiFi setup portal, and it's live in **under 2 minutes**, with a JSON API, native Home Assistant / MQTT integration, and a built-in web dashboard.
 
 These same guides are also published on the official site in 6 languages (English, French, German, Spanish, Italian, Dutch) — this wiki carries the English versions. See the [repository README](https://github.com/nejib1/Pylon-Monitor) for the SEO/documentation hub, or [pylon-monitor.com](https://pylon-monitor.com) for the product itself.
 

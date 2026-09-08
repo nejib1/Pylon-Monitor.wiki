@@ -4,6 +4,8 @@
 
 Two integration paths, both built into the firmware, neither requiring a custom component. Here's exactly how MQTT auto-discovery and the REST platform work, and which one you should actually use.
 
+*Getting Pylon-Monitor itself running takes under 2 minutes — plug & play, no soldering, no firmware to flash. This guide picks up from there, once the device is on your network.*
+
 ## Two ways in, both already built into the firmware
 
 Ask ten people how they'd connect a Pylontech battery to **Home Assistant** and you'll get ten different half-answers involving custom components, HACS repositories, or YAML someone copy-pasted from a forum three years ago. With Pylon-Monitor there's no guessing: the device ships with two integration paths built directly into the firmware, and neither one requires installing anything on the Home Assistant side.
