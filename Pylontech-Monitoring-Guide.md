@@ -44,11 +44,11 @@ We go much deeper on what these numbers mean, what's normal, and what should wor
 
 ![Live Pylon-Monitor dashboard showing Pylontech battery state of charge, voltage, current and health](https://pylon-monitor.com/assets/img/screenshots/pylon-monitor-dashboard-pylontech-monitoring.webp)
 
-*A live local dashboard: no login screen by default, refreshes every few seconds, reachable from any device on the network.*
+*A live local dashboard: protected by the password you create on first access, refreshed every few seconds, reachable from any device on the network.*
 
 ## Wireless, remote — without handing your data to a cloud
 
-"Remote" and "cloud" get treated as synonyms, but they don't have to be. **Monitoring Pylontech sans fil** just means the connection between the device and your network is WiFi instead of a cable — it says nothing about where the data ends up. A local device that exposes a JSON API and an MQTT feed on your own LAN gives you every bit of the convenience (check from your phone, from another room, from your desk) with none of the trade-off (an outside company holding a permanent log of your battery's behaviour). If you also want access away from home, that's what your own VPN or reverse proxy is for — the device itself doesn't need to know the difference.
+"Remote" and "cloud" get treated as synonyms, but they don't have to be. **Wireless Pylontech monitoring** just means the connection between the device and your network is WiFi instead of a cable — it says nothing about where the data ends up. A local device that exposes a JSON API and an MQTT feed on your own LAN gives you every bit of the convenience (check from your phone, from another room, from your desk) with none of the trade-off (an outside company holding a permanent log of your battery's behaviour). If you also want access away from home, use your own VPN, or tick one box to turn on the free online dashboard. It is optional, and everything local keeps working without it.
 
 ## Where this actually matters
 
@@ -79,4 +79,4 @@ No, as long as the monitoring device only reads the Console port. A proper monit
 
 **Keep reading:** [Pylontech in Home Assistant](Pylontech-Home-Assistant-MQTT-Guide) · [Pylontech Diagnostics 101](Pylontech-Diagnostics-101) · [Beyond Home Assistant: Jeedom, Node-RED, Domoticz & openHAB](Pylontech-Smart-Home-Integrations)
 
-Pylon-Monitor is exactly this: a small device that reads the Console port and puts your Pylontech battery's data on a local dashboard, a JSON API, and Home Assistant — plug & play, under 2 minutes, no cloud. One-time purchase, €39 incl. VAT, no subscription. → [pylon-monitor.com](https://pylon-monitor.com)
+Pylon-Monitor is exactly this: a small device that reads the Console port and puts your Pylontech battery's data on a local dashboard, a JSON API, and Home Assistant — plug & play, under 2 minutes, no cloud. One-time purchase, no subscription. → [The four models and their prices](https://pylon-monitor.com/models)

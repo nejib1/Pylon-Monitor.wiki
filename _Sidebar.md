@@ -1,13 +1,17 @@
 **[Home](Home)**
 
 **Guides**
-- [Pylontech Monitoring: The Complete Guide](Pylontech-Monitoring-Guide)
-- [Pylontech in Home Assistant](Pylontech-Home-Assistant-MQTT-Guide)
-- [Pylontech Diagnostics 101](Pylontech-Diagnostics-101)
-- [Beyond Home Assistant](Pylontech-Smart-Home-Integrations)
+- [Monitoring](Pylontech-Monitoring-Guide)
+- [Home Assistant](Pylontech-Home-Assistant-MQTT-Guide)
+- [Diagnostics](Pylontech-Diagnostics-101)
+- [Other systems](Pylontech-Smart-Home-Integrations)
 
-**Official site**
+**Reference**
+- [JSON API](https://github.com/nejib1/Pylon-Monitor/blob/main/docs/json-api.md)
+- [MQTT topics](https://github.com/nejib1/Pylon-Monitor/blob/main/docs/mqtt.md)
+- [Examples](https://github.com/nejib1/Pylon-Monitor/tree/main/examples)
+
+**Site**
 - [pylon-monitor.com](https://pylon-monitor.com)
-- [Features](https://pylon-monitor.com/features)
-- [Quick start](https://pylon-monitor.com/quickstart)
-- [FAQ](https://pylon-monitor.com/faq)
+- [The four models](https://pylon-monitor.com/models)
+- [Questions](https://pylon-monitor.com/faq)

@@ -8,7 +8,7 @@ Don't run Home Assistant? The same JSON endpoint and MQTT topics that power its 
 
 ## One JSON endpoint, every platform
 
-Home Assistant gets most of the attention — understandably, it's the most common home-automation platform out there, and **[we've written a whole guide to it](Pylontech-Home-Assistant-MQTT-Guide)**. But the actual mechanism underneath is deliberately simple: one HTTP endpoint, `GET /api.json`, no authentication, plain JSON in return. Anything that can make an HTTP request and parse JSON can pull Pylontech battery data from it. That's Jeedom, Node-RED, Domoticz, openHAB, Grafana, a Python script, a cron job with `curl` — all reading the exact same data, none of them needing a vendor SDK or an API key.
+Home Assistant gets most of the attention — understandably, it's the most common home-automation platform out there, and **[we've written a whole guide to it](Pylontech-Home-Assistant-MQTT-Guide)**. But the actual mechanism underneath is deliberately simple: one HTTP endpoint, `GET /api.json?key=<access-key>`, plain JSON in return. The key is on the device, in *Settings › Access key*. Anything that can make an HTTP request and parse JSON can pull Pylontech battery data from it. That's Jeedom, Node-RED, Domoticz, openHAB, Grafana, a Python script, a cron job with `curl` — all reading the exact same data, none of them needing a vendor SDK.
 
 ![Pylontech monitoring device JSON API response showing structured battery data](https://pylon-monitor.com/assets/img/screenshots/pylontech-monitoring-json-api.webp)
 
@@ -16,11 +16,11 @@ Home Assistant gets most of the attention — understandably, it's the most comm
 
 ## Jeedom
 
-Jeedom doesn't need a dedicated Pylontech plugin. Install the standard **JSON** plugin from the Jeedom store, point an equipment at `http://<device-ip>/api.json`, and map JSON paths to commands — `summary>soc`, `summary>voltage`, `summary>state`, `net>rssi`, and so on. A 30–60 second polling interval is plenty; battery telemetry doesn't change fast enough to need anything tighter.
+Jeedom doesn't need a dedicated Pylontech plugin. Install the standard **JSON** plugin from the Jeedom store, point an equipment at `http://<device-ip>/api.json?key=<access-key>`, and map JSON paths to commands — `summary>soc`, `summary>voltage`, `summary>state`, `net>rssi`, and so on. A 30–60 second polling interval is plenty; battery telemetry doesn't change fast enough to need anything tighter.
 
 ## Node-RED
 
-Two options, and they mirror the Home Assistant choice almost exactly. Poll with an **http request** node (method `GET`, URL `http://<device-ip>/api.json`, return type "a parsed JSON object"), triggered by an inject node on a timer, and read fields like `msg.payload.summary.soc` downstream. Or, if MQTT is already configured on the device, subscribe directly to `pylon-monitor/state` with an MQTT-in node instead — updates arrive as they happen, no polling loop to manage.
+Two options, and they mirror the Home Assistant choice almost exactly. Poll with an **http request** node (method `GET`, URL `http://<device-ip>/api.json?key=<access-key>`, return type "a parsed JSON object"), triggered by an inject node on a timer, and read fields like `msg.payload.summary.soc` downstream. Or, if MQTT is already configured on the device, subscribe directly to `pylon-monitor/state` with an MQTT-in node instead — updates arrive as they happen, no polling loop to manage. [A flow to import](https://github.com/nejib1/Pylon-Monitor/blob/main/examples/node-red-flow.json).
 
 ![Pylon-Monitor device ports — RJ45 Console connector and USB-C power](https://pylon-monitor.com/assets/img/product/pylon-monitor-rj45-usbc-ports.webp)
 
@@ -32,7 +32,7 @@ Domoticz doesn't ship a native JSON-polling sensor type out of the box, but the 
 
 ## openHAB
 
-openHAB's **HTTP Binding** handles this natively: define a Thing pointing at `http://<device-ip>/api.json` with a refresh interval, then map individual channels to JSON paths using a transformation (JSONPath) to pull out `summary.soc`, `summary.voltage`, and so on into separate Items. No custom binding needed — the generic HTTP one covers it.
+openHAB's **HTTP Binding** handles this natively: define a Thing pointing at `http://<device-ip>/api.json?key=<access-key>` with a refresh interval, then map individual channels to JSON paths using a transformation (JSONPath) to pull out `summary.soc`, `summary.voltage`, and so on into separate Items. No custom binding needed — the generic HTTP one covers it. [Files to copy](https://github.com/nejib1/Pylon-Monitor/tree/main/examples/openhab).
 
 ## Grafana, scripts, and anything else
 
@@ -59,4 +59,4 @@ Yes. Domoticz typically uses a small script to push values into Dummy/Virtual se
 
 **Keep reading:** [Pylontech Monitoring: The Complete Guide](Pylontech-Monitoring-Guide) · [Pylontech in Home Assistant](Pylontech-Home-Assistant-MQTT-Guide) · [Pylontech Diagnostics 101](Pylontech-Diagnostics-101)
 
-Pylon-Monitor's JSON API and MQTT topics are open, documented, and platform-agnostic from day one — plug it into whatever you already run. One-time purchase, €39 incl. VAT, no subscription. → [pylon-monitor.com](https://pylon-monitor.com)
+Pylon-Monitor's JSON API and MQTT topics are open, documented, and platform-agnostic from day one — plug it into whatever you already run. One-time purchase, no subscription. → [The four models and their prices](https://pylon-monitor.com/models)

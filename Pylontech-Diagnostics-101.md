@@ -74,4 +74,4 @@ It's the voltage difference between the highest and lowest individual cell insid
 
 **Keep reading:** [Pylontech Monitoring: The Complete Guide](Pylontech-Monitoring-Guide) · [Pylontech in Home Assistant](Pylontech-Home-Assistant-MQTT-Guide) · [Beyond Home Assistant: Jeedom, Node-RED, Domoticz & openHAB](Pylontech-Smart-Home-Integrations)
 
-Pylon-Monitor surfaces every one of these numbers automatically — live on a dashboard, logged for trends, with configurable alarms on the ones that matter. One-time purchase, €39 incl. VAT, no subscription. → [pylon-monitor.com](https://pylon-monitor.com)
+Pylon-Monitor surfaces every one of these numbers automatically — live on a dashboard, logged for trends, with configurable alarms on the ones that matter. One-time purchase, no subscription. → [The four models and their prices](https://pylon-monitor.com/models)
